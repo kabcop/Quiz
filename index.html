@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Seru Ngabuburit</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    background: rgba(255,255,255,0.1);
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.question {
+    margin: 20px 0;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+input {
+    padding: 8px;
+    width: 90%;
+    border-radius: 6px;
+    border: none;
+    margin-top: 8px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: gold;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: orange;
+}
+
+.correct {
+    background-color: rgba(0,255,0,0.3);
+}
+
+.wrong {
+    background-color: rgba(255,0,0,0.3);
+}
+
+.result {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>🧠 Quiz bersama wakab🌙</h1>
+
+<div class="question" id="box1">
+<p>1️⃣ siapa kah nama asli dari bapak Soedirman?</p>
+<input type="text" id="q1">
+<div id="r1"></div>
+</div>
+
+<div class="question" id="box2">
+<p>2️⃣ Nama asli presiden ke 6?</p>
+<input type="text" id="q2">
+<div id="r2"></div>
+</div>
+
+<div class="question" id="box3">
+<p>3️⃣ nama ayah kyai haji Hasyim Asy'ari?</p>
+<input type="text" id="q3">
+<div id="r3"></div>
+</div>
+
+<div class="question" id="box4">
+<p>4️⃣ siapakah yang menjahit bendera NU?</p>
+<input type="text" id="q4">
+<div id="r4"></div>
+</div>
+
+<div class="question" id="box5">
+<p>5️⃣ air akan beku bila suhu nya ...°C?</p>
+<input type="text" id="q5">
+<div id="r5"></div>
+</div>
+
+<button onclick="checkAnswers()">Cek Jawaban mu kak</button>
+
+<div class="result" id="finalResult"></div>
+
+</div>
+
+<script>
+
+function checkAnswers() {
+
+    let score = 0;
+
+    let answers = {
+        q1: "Raden Soedirman",
+        q2: "Susilo Bambang Yudhoyono",
+        q3: "Kiai Asy'ari",
+        q4: " Penjahit",
+        q5: "0"
+    };
+
+    for (let i = 1; i <= 5; i++) {
+
+        let userAnswer = document.getElementById("q"+i).value.toLowerCase().trim();
+        let box = document.getElementById("box"+i);
+        let resultText = document.getElementById("r"+i);
+
+        box.classList.remove("correct", "wrong");
+
+        if (userAnswer === answers["q"+i]) {
+            score++;
+            box.classList.add("correct");
+            resultText.innerHTML = "✅ Jawaban Benar!";
+        } else {
+            box.classList.add("wrong");
+            resultText.innerHTML = "❌ Salah! Jawaban: " + answers["q"+i];
+        }
+    }
+
+    document.getElementById("finalResult").innerHTML =
+        "🎉 Skor kamu: " + score + " dari 5";
+
+}
+
+</script>
+
+</body>
+</html>
